@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetris - Juego Clásico</title>
+    <style>
+      :root {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.5;
+        font-weight: 400;
+      
+        --text-primary: #ffffff;
+        --text-secondary: #e0e0e0;
+        --accent-color: #ffffff;
+        --border-color: rgba(255, 255, 255, 0.2);
+        
+        color-scheme: dark;
+        color: var(--text-primary);
+        background: var(--bg-primary);
+        
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 50vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: var(--bg-primary);
+        overflow: hidden;
+      }
+
+      canvas {
+        box-shadow: 
+          0 15px 35px rgba(0, 0, 0, 0.4),
+          inset 0 0 0 3px rgba(255, 255, 255, 0.1);
+        background: linear-gradient(145deg, #1a1a2e, #16213e);
+        border: 2px solid var(--border-color);
+      }
+
+      .score-container {
+        background: var(--bg-secondary);
+        padding: 1.5rem 3rem;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border-color);
+        box-shadow: 
+          0 10px 25px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        text-align: center;
+      }
+
+      .score-label {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .score-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--accent-color);
+        font-variant-numeric: tabular-nums;
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+
+      @media (max-width: 1024px) {
+        #app {
+          flex-direction: column;
+          align-items: center;
+          gap: 2rem;
+          padding: 1rem;
+        }
+        
+        .game-info {
+          min-width: auto;
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .game-title {
+          font-size: 2rem;
+        }
+        
+        .score-container {
+          padding: 1rem 2rem;
+        }
+        
+        .score-value {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="game-board">
+        <canvas></canvas>
+      </div>
+        <div class="score-container">
+          <div class="score-label">Puntuación</div>
+          <div class="score-value"><span></span></div>
+        </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
